@@ -93,6 +93,35 @@
   .atual h3{font-size:30px;letter-spacing:0;text-transform:none;color:var(--txt);margin:8px 0 4px}
   .atual .dica{color:var(--sub);margin:0 0 16px}
   .atual .nickmini{margin:0 0 16px;color:var(--sub)}
+  .inicio-voto{text-align:center;padding:26px 20px}
+  .inicio-voto p{color:var(--sub);max-width:560px;margin:0 auto 18px}
+  .tela{position:fixed;inset:0;z-index:50;background:#070b16;display:flex;flex-direction:column}
+  .tela[hidden]{display:none}
+  .topo-tela{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:8px 16px;background:#0b1224;border-bottom:1px solid var(--line);font-size:14px}
+  .topo-tela .marca{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+  .topo-tela .marca img{width:26px;height:26px}
+  .topo-tela .nickmini{color:var(--sub)}
+  .topo-tela .nickmini b{color:var(--azul);font-family:Consolas,monospace}
+  .topo-tela .btn{padding:5px 12px;font-size:13px}
+  .topo-tela .feito{margin:0;font-size:14px}
+  .topo-tela .esp{flex:1}
+  .topo-tela .mini{color:var(--sub);font-size:13px}
+  .palco{position:relative;flex:1;background:#fff}
+  .palco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+  .aviso-palco{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:var(--bg,#0a0f1e);color:var(--txt)}
+  .aviso-palco[hidden]{display:none}
+  .aviso-palco .ic{font-size:52px;margin-bottom:6px}
+  .aviso-palco h3{font-size:28px;letter-spacing:0;text-transform:none;margin:4px 0 8px;color:var(--txt)}
+  .aviso-palco p{max-width:520px;color:var(--sub);margin:0 0 18px}
+  .aviso-palco .btn{width:auto;padding:12px 28px}
+  .inicio-voto .btn{max-width:420px;margin:0 auto}
+  .contador{position:absolute;top:62px;right:16px;background:var(--grad);color:#06121f;font-weight:800;font-size:18px;padding:6px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none}
+  .flut{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:var(--grad);color:#06121f;font-size:38px;line-height:1;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);display:grid;place-items:center;padding-bottom:4px}
+  .flut.esq{left:20px}.flut.dir{right:20px}
+  .flut:disabled{opacity:.25;cursor:default}
+  .flut:not(:disabled):hover{filter:brightness(1.1)}
+  @media (max-width:700px){.flut{width:46px;height:46px;font-size:32px}.flut.esq{left:8px}.flut.dir{right:8px}.topo-tela .mini{display:none}.contador{top:auto;bottom:14px;right:50%;transform:translateX(50%)}}
+  .lista button{font:inherit;cursor:pointer;text-align:left}
   .atual .nickmini b{color:var(--azul);font-family:Consolas,monospace}
   .atual .btn.cheio{max-width:360px}
   .feito{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--sub);cursor:pointer;user-select:none;font-size:15px}
@@ -101,10 +130,13 @@
   .pontos button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#0d1428;color:var(--sub);font-weight:700;cursor:pointer}
   .pontos button.ativo{border-color:var(--azul);color:var(--azul)}
   .pontos button.ok{background:var(--grad);color:#06121f;border:0}
-  .tudo{margin-top:12px;color:var(--verde);font-weight:700;min-height:22px}
+  .tudo{text-align:center;margin-top:12px;color:var(--verde);font-weight:700;min-height:22px}
   .lista{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .lista a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:#0d1428;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
-  .lista a:hover{border-color:var(--azul)}
+  .lista a,.lista button{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:#0d1428;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+  .lista a:hover,.lista button:hover{border-color:var(--azul)}
+  .lista a span,.lista button span{color:var(--verde);font-weight:800}
+  .lista button{color:var(--txt);width:100%}
+  .lista button.ativo{border-color:var(--azul)}
   .lista a span{color:var(--verde);font-weight:800}
 
   footer{margin-top:40px;color:var(--sub);font-size:13px;text-align:center}
@@ -197,22 +229,38 @@
 
   <section id="votacao">
     <h2>Votação</h2>
-    <div class="votar">
-      <button class="seta" id="ant" aria-label="Site anterior">⟵</button>
-      <div class="card atual">
-        <div class="cont" id="cont">Site 1 de 1</div>
-        <h3 id="nome">—</h3>
-        <p class="dica">O site abre numa janela ao lado. Vote lá e volte aqui para ir ao próximo.</p>
-        <p class="nickmini">Seu nick: <b id="nickmini">—</b> <button class="btn" id="copiar2" style="padding:4px 10px;font-size:12px;margin-left:6px">Copiar</button></p>
-        <button class="btn cheio" id="abrir">Votar neste site</button>
-        <div><label class="feito"><input type="checkbox" id="feito"> Já votei neste site hoje</label></div>
-        <div class="pontos" id="pontos"></div>
-        <div class="tudo" id="tudo"></div>
-      </div>
-      <button class="seta" id="prox" aria-label="Próximo site">⟶</button>
+    <div class="card inicio-voto">
+      <p>São <b id="qtd">9</b> sites. O primeiro abre aqui mesmo, em tela cheia, e as <b>setas dos lados</b> passam para o próximo, sem sair da página.</p>
+      <button class="btn cheio" id="carregar">Começar a votar ➜</button>
+      <div class="pontos" id="pontos"></div>
+      <div class="tudo" id="tudo"></div>
     </div>
     <div class="lista" id="lista"></div>
   </section>
+
+  <div class="tela" id="tela" hidden>
+    <div class="topo-tela">
+      <span class="marca"><img src="../logo-worldcraft-1024.png" alt=""> WorldCraft</span>
+      <span class="nickmini">Nick: <b id="nickmini">—</b></span>
+      <button class="btn" id="copiar2">Copiar nick</button>
+      <label class="feito"><input type="checkbox" id="feito"> Já votei aqui</label>
+      <span class="esp"></span>
+      <a id="abrirAqui" href="#" target="_blank" rel="noopener" class="mini">Não carregou? Abrir em outra aba</a>
+      <button class="btn" id="fechar">✕ Sair</button>
+    </div>
+    <div class="palco">
+      <iframe id="quadro" title="Site de votação" allow="clipboard-write"></iframe>
+      <div class="aviso-palco" id="fora" hidden>
+        <div class="ic">🔒</div>
+        <h3 id="foraNome">Este site</h3>
+        <p>Este site não deixa ser aberto aqui dentro. Clique no botão, vote na aba que abrir e volte para esta página. Depois é só usar a seta da direita para ir ao próximo.</p>
+        <button class="btn cheio" id="abrirFora">Abrir o site para votar</button>
+      </div>
+    </div>
+    <div class="contador" id="cont">Site 1/9</div>
+    <button class="flut esq" id="ant" aria-label="Site anterior">‹</button>
+    <button class="flut dir" id="prox" aria-label="Próximo site">›</button>
+  </div>
 
   <footer>WorldCraft Network • <a href="https://wiki.worldcraft.net.br/lobby-global/votos">Regras e detalhes dos votos na wiki</a></footer>
 </div>
@@ -221,15 +269,16 @@
 <script>
 // ===== Lista de sites de voto (edite aqui) =====
 const SITES = [
-  { nome: "Minerank", url: "https://www.minerank.com/worldcraft/vote" },
-  { nome: "Craftlist", url: "https://craftlist.org/worldcraft", nick: "nickname" },
+  // dentro: o site deixa aparecer dentro da página
+  { nome: "Minerank", url: "https://www.minerank.com/worldcraft/vote", dentro: true },
+  { nome: "Craftlist", url: "https://craftlist.org/worldcraft", nick: "nickname", dentro: true },
+  { nome: "Minecraft-MP", url: "https://minecraft-mp.com/server/366603/vote/", dentro: true },
+  { nome: "MinecraftServers.org", url: "https://minecraftservers.org/vote/695898", dentro: true },
   { nome: "Minecraft Server List", url: "https://minecraft-server-list.com/server/526581/vote/" },
   { nome: "Minecraft.Buzz", url: "https://minecraft.buzz/vote/worldcraft-27113" },
   { nome: "MinecraftPocket-Servers", url: "https://minecraftpocket-servers.com/server/135063/vote/" },
   { nome: "TopMinecraftServers", url: "https://topminecraftservers.org/vote/45341" },
-  { nome: "Minecraft-MP", url: "https://minecraft-mp.com/server/366603/vote/" },
-  { nome: "TopG", url: "https://topg.org/minecraft-servers/server-688208" },
-  { nome: "MinecraftServers.org", url: "https://minecraftservers.org/vote/695898" }
+  { nome: "TopG", url: "https://topg.org/minecraft-servers/server-688208" }
 ];
 // link com o nick já preenchido, quando o site aceita
 function linkDe(x) {
@@ -249,7 +298,6 @@ let atual = guarda.get("wc_atual", 0);
 let feitos = guarda.get("wc_feitos", {});
 if (feitos.dia !== hoje) feitos = { dia: hoje, s: {} };
 if (atual >= SITES.length) atual = 0;
-let janela = null;
 
 function limpa(n) { return n.trim().replace(/\s+/g, ""); }
 function nickFinal() {
@@ -282,14 +330,14 @@ function atualizaNick() {
   document.querySelectorAll("#lista a").forEach((a, i) => { if (SITES[i]) a.href = linkDe(SITES[i]); });
   guarda.set("wc_bedrock", bedrock);
 }
+let mostrando = false; // já começou a mostrar os sites no palco
 function render() {
   const s = SITES[atual];
-  $("cont").textContent = "Site " + (atual + 1) + " de " + SITES.length;
-  $("nome").textContent = s.nome;
+  $("cont").textContent = "Site " + (atual + 1) + "/" + SITES.length + " · " + s.nome;
+  $("qtd").textContent = SITES.length;
   $("ant").disabled = atual === 0;
   $("prox").disabled = atual === SITES.length - 1;
   $("feito").checked = !!feitos.s[s.url];
-  $("abrir").textContent = feitos.s[s.url] ? "Abrir de novo" : "Votar neste site";
   const p = $("pontos"); p.innerHTML = "";
   SITES.forEach((x, i) => {
     const b = document.createElement("button");
@@ -297,36 +345,45 @@ function render() {
     b.title = x.nome;
     if (feitos.s[x.url]) b.classList.add("ok");
     if (i === atual) b.classList.add("ativo");
-    b.onclick = () => ir(i, false);
+    b.onclick = () => { abreTela(); ir(i); };
     p.appendChild(b);
   });
   const total = SITES.filter(x => feitos.s[x.url]).length;
   $("tudo").textContent = total === SITES.length ? "Você votou em todos os sites hoje. Obrigado! 💚" : (total ? total + " de " + SITES.length + " votados hoje" : "");
   const l = $("lista"); l.innerHTML = "";
   SITES.forEach((x, i) => {
-    const a = document.createElement("a");
-    a.href = linkDe(x); a.target = "wcvoto"; a.rel = "noopener";
+    const a = document.createElement("button");
     a.innerHTML = "<b></b><span></span>";
     a.querySelector("b").textContent = (i + 1) + ". " + x.nome;
     a.querySelector("span").textContent = feitos.s[x.url] ? "✓" : "";
-    a.onclick = () => { marca(i); setTimeout(() => ir(i, false), 50); };
+    if (i === atual) a.classList.add("ativo");
+    a.onclick = () => { abreTela(); ir(i); };
     l.appendChild(a);
   });
+  $("abrirAqui").href = linkDe(s);
+  $("abrirFora").textContent = "Abrir " + s.nome + " para votar";
+  $("foraNome").textContent = s.nome;
   guarda.set("wc_atual", atual);
 }
 function marca(i) { feitos.s[SITES[i].url] = true; guarda.set("wc_feitos", feitos); }
-function abrir(i) {
-  const url = linkDe(SITES[i]);
-  // reaproveita a mesma janela: as setas trocam o site dentro dela
-  janela = window.open(url, "wcvoto");
-  if (!janela) location.href = url;
-  marca(i);
-  render();
+// mostra o site atual no palco, sem abrir aba nova
+function mostra() {
+  mostrando = true;
+  const s = SITES[atual];
+  if (s.dentro) {
+    $("fora").hidden = true;
+    $("abrirAqui").hidden = false;
+    $("quadro").src = linkDe(s);
+  } else {
+    $("quadro").src = "about:blank";
+    $("fora").hidden = false;
+    $("abrirAqui").hidden = true;
+  }
 }
-function ir(i, abre) {
+function ir(i) {
   atual = Math.max(0, Math.min(SITES.length - 1, i));
   render();
-  if (abre) abrir(atual);
+  mostra();
 }
 
 $("nick").value = guarda.get("wc_nick", "");
@@ -335,18 +392,29 @@ $("chave").onclick = () => { bedrock = !bedrock; atualizaNick(); };
 $("chave").onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); bedrock = !bedrock; atualizaNick(); } };
 $("copiar").onclick = copiar;
 $("copiar2").onclick = copiar;
-$("comecar").onclick = async () => {
-  if (!(await copiar())) return;
-  document.getElementById("votacao").scrollIntoView({ behavior: "smooth" });
+function abreTela() { $("tela").hidden = false; document.body.style.overflow = "hidden"; }
+function comeca() {
   const prox = SITES.findIndex(x => !feitos.s[x.url]);
-  ir(prox === -1 ? 0 : prox, true);
+  abreTela();
+  ir(prox === -1 ? 0 : prox);
+}
+$("fechar").onclick = () => { $("tela").hidden = true; document.body.style.overflow = ""; $("quadro").src = "about:blank"; mostrando = false; render(); $("votacao").scrollIntoView(); };
+$("comecar").onclick = async () => { if (!(await copiar())) return; comeca(); };
+$("carregar").onclick = async () => { if (nickFinal()) await copiar(); comeca(); };
+// site que não abre aqui dentro: abre numa aba e já conta como votado
+$("abrirFora").onclick = async () => {
+  if (nickFinal()) await copiar();
+  window.open(linkDe(SITES[atual]), "_blank", "noopener");
+  marca(atual); render();
 };
-$("abrir").onclick = async () => { if (nickFinal()) await copiar(); abrir(atual); };
-$("ant").onclick = () => ir(atual - 1, !!janela && !janela.closed);
-$("prox").onclick = () => ir(atual + 1, !!janela && !janela.closed);
+$("abrirAqui").onclick = () => { marca(atual); setTimeout(render, 50); };
+// a seta para frente conta o site atual como votado
+$("prox").onclick = () => { if (mostrando) marca(atual); ir(atual + 1); };
+$("ant").onclick = () => ir(atual - 1);
 $("feito").onchange = e => { if (e.target.checked) feitos.s[SITES[atual].url] = true; else delete feitos.s[SITES[atual].url]; guarda.set("wc_feitos", feitos); render(); };
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT") return;
+  if (e.target.tagName === "INPUT" || $("tela").hidden) return;
+  if (e.key === "Escape") $("fechar").click();
   if (e.key === "ArrowRight" && atual < SITES.length - 1) $("prox").click();
   if (e.key === "ArrowLeft" && atual > 0) $("ant").click();
 });
