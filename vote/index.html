@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vote no WorldCraft</title>
+<meta name="description" content="Vote no WorldCraft todos os dias e ganhe prêmios no jogo.">
+<meta property="og:title" content="Vote no WorldCraft">
+<meta property="og:description" content="Vote todos os dias, ganhe prêmios e ajude a encher a piñata da comunidade.">
+<meta property="og:image" content="https://raw.githubusercontent.com/frankinbaka/worldcraft-wiki/main/logo-worldcraft-1024.png">
+<link rel="icon" href="https://raw.githubusercontent.com/frankinbaka/worldcraft-wiki/main/logo-perfil-1024.png">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#10172b; --card:#141c33; --card2:#18213b; --line:#26304d;
+    --txt:#e9eefc; --sub:#9aa6c7; --azul:#38bdf8; --verde:#4ade80;
+    --grad:linear-gradient(90deg,#38bdf8,#4ade80);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt);
+    background:radial-gradient(1200px 600px at 15% -10%,rgba(56,189,248,.16),transparent 60%),
+               radial-gradient(1000px 600px at 95% 10%,rgba(74,222,128,.12),transparent 60%),var(--bg);
+    min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+  .marca .ponto{width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px var(--azul)}
+  .marca small{display:block;font-weight:500;color:var(--sub);font-size:12px;letter-spacing:0}
+  .links a{color:var(--sub);text-decoration:none;font-size:14px;margin-left:16px}
+  .links a:hover{color:var(--txt)}
+
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin:18px 0 30px}
+  .hero h1{font-size:44px;line-height:1.08;margin:6px 0 12px}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--azul);text-transform:uppercase}
+  .hero p{color:var(--sub);font-size:17px;line-height:1.55;margin:0 0 18px}
+  .logo{display:flex;justify-content:center}
+  .logo img{width:min(320px,80%);filter:drop-shadow(0 18px 40px rgba(56,189,248,.35));animation:flutua 5s ease-in-out infinite}
+  @keyframes flutua{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
+
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:13px;letter-spacing:1.6px;color:var(--sub);text-transform:uppercase}
+
+  /* nick */
+  .nick label.t{display:block;font-size:12px;font-weight:700;letter-spacing:1.4px;color:var(--sub);text-transform:uppercase;margin-bottom:10px}
+  .campo{display:flex;align-items:center;gap:10px;background:#0d1428;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .campo input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-size:17px;font-family:inherit}
+  .campo svg{flex:none;opacity:.6}
+  .chave{display:flex;align-items:center;gap:12px;background:#0d1428;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;user-select:none}
+  .sw{width:44px;height:24px;border-radius:24px;background:#2a3452;position:relative;transition:.2s;flex:none}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#cfd8f3;transition:.2s}
+  .chave.on .sw{background:var(--azul)}
+  .chave.on .sw::after{left:23px;background:#0b1020}
+  .final{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:12px;padding:12px 14px;
+    background:linear-gradient(90deg,rgba(56,189,248,.14),rgba(74,222,128,.10));border:1px solid rgba(56,189,248,.45)}
+  .final small{display:block;font-size:11px;letter-spacing:1.4px;color:var(--sub);text-transform:uppercase;font-weight:700}
+  .final b{font-family:Consolas,monospace;font-size:18px;color:var(--azul);word-break:break-all}
+  .aviso{font-size:13px;color:#fbbf24;margin:8px 2px 0;min-height:18px}
+  .btn{appearance:none;border:1px solid rgba(56,189,248,.6);background:transparent;color:var(--azul);font-weight:700;
+    padding:9px 16px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;white-space:nowrap}
+  .btn:hover{background:rgba(56,189,248,.12)}
+  .btn.cheio{background:var(--grad);color:#06121f;border:0;font-size:17px;padding:14px 22px;width:100%;margin-top:14px}
+  .btn.cheio:hover{filter:brightness(1.07)}
+
+  section{margin-top:34px}
+  section > h2{font-size:26px;margin:0 0 14px}
+  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .passo .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#06121f;background:var(--grad);margin-bottom:10px}
+  .passo b{display:block;margin-bottom:4px}
+  .passo p,.premio p{margin:0;color:var(--sub);line-height:1.5;font-size:15px}
+  .premio .valor{font-size:22px;font-weight:800;margin:6px 0}
+
+  .pinata{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+  .pinata .ic{font-size:46px}
+  .barra{height:12px;border-radius:12px;background:#0d1428;border:1px solid var(--line);overflow:hidden;margin-top:10px}
+  .barra i{display:block;height:100%;width:62%;background:var(--grad);animation:enche 3s ease-in-out infinite alternate}
+  @keyframes enche{from{width:20%}to{width:90%}}
+
+  .bedrock{display:flex;gap:14px;align-items:flex-start;border-color:rgba(251,191,36,.5);background:linear-gradient(180deg,rgba(251,191,36,.08),var(--bg2))}
+  .bedrock .ic{font-size:30px}
+  .bedrock p{margin:4px 0 0;color:var(--sub);line-height:1.5}
+  code{background:#0d1428;border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--txt)}
+
+  /* votação */
+  #votacao{scroll-margin-top:20px}
+  .votar{display:grid;grid-template-columns:64px 1fr 64px;gap:14px;align-items:stretch}
+  .seta{border:1px solid var(--line);background:var(--card);border-radius:16px;color:var(--txt);font-size:28px;cursor:pointer;display:grid;place-items:center}
+  .seta:hover:not(:disabled){border-color:var(--azul);color:var(--azul)}
+  .seta:disabled{opacity:.25;cursor:default}
+  .atual{text-align:center;padding:26px 20px}
+  .atual .cont{font-size:13px;color:var(--sub);letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+  .atual h3{font-size:30px;letter-spacing:0;text-transform:none;color:var(--txt);margin:8px 0 4px}
+  .atual .dica{color:var(--sub);margin:0 0 16px}
+  .atual .nickmini{margin:0 0 16px;color:var(--sub)}
+  .atual .nickmini b{color:var(--azul);font-family:Consolas,monospace}
+  .atual .btn.cheio{max-width:360px}
+  .feito{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--sub);cursor:pointer;user-select:none;font-size:15px}
+  .feito input{width:18px;height:18px;accent-color:#4ade80}
+  .pontos{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .pontos button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#0d1428;color:var(--sub);font-weight:700;cursor:pointer}
+  .pontos button.ativo{border-color:var(--azul);color:var(--azul)}
+  .pontos button.ok{background:var(--grad);color:#06121f;border:0}
+  .tudo{margin-top:12px;color:var(--verde);font-weight:700;min-height:22px}
+  .lista{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .lista a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:#0d1428;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+  .lista a:hover{border-color:var(--azul)}
+  .lista a span{color:var(--verde);font-weight:800}
+
+  footer{margin-top:40px;color:var(--sub);font-size:13px;text-align:center}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:#0d1428;border:1px solid var(--verde);
+    color:var(--txt);padding:10px 16px;border-radius:10px;transition:.25s;pointer-events:none;font-size:14px}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .logo{order:-1}.logo img{width:200px}
+    .hero h1{font-size:34px}
+    .grade,.lista{grid-template-columns:1fr}
+    .votar{grid-template-columns:48px 1fr 48px;gap:8px}
+    .atual h3{font-size:24px}
+    .links{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <div class="marca"><span class="ponto"></span><div>WORLDCRAFT<small>Votação diária</small></div></div>
+    <nav class="links">
+      <a href="https://worldcraft.net.br">Loja</a>
+      <a href="https://wiki.worldcraft.net.br">Wiki</a>
+      <a href="https://discord.gg/NrCWkRJar5">Discord</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Vote todo dia</span>
+      <h1>Vote na rede <span class="grad">WorldCraft</span></h1>
+      <p>Cada voto ajuda o servidor a aparecer para mais jogadores nas listas de servidores, e você ainda ganha prêmios no jogo. Dá para votar <b>uma vez por dia em cada site</b>.</p>
+
+      <div class="card nick">
+        <label class="t" for="nick">Seu nick para votar</label>
+        <div class="campo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <input id="nick" autocomplete="off" spellcheck="false" maxlength="17" placeholder="Digite seu nick do jogo">
+        </div>
+        <div class="chave" id="chave" role="switch" aria-checked="false" tabindex="0">
+          <span class="sw"></span><span>Sou Bedrock <span style="color:var(--sub);font-size:13px">(celular, console ou Windows)</span></span>
+        </div>
+        <div class="final">
+          <div><small>Cole este nick nos sites</small><b id="final">—</b></div>
+          <button class="btn" id="copiar">Copiar</button>
+        </div>
+        <div class="aviso" id="aviso"></div>
+        <button class="btn cheio" id="comecar">Começar a votar ➜</button>
+      </div>
+    </div>
+    <div class="logo"><img src="../logo-worldcraft-1024.png" alt="WorldCraft"></div>
+  </div>
+
+  <div class="card bedrock">
+    <div class="ic">📱</div>
+    <div><b>Joga no Bedrock? Seu nick começa com um ponto.</b>
+      <p>No servidor, o nick de quem joga pelo celular, console ou Windows ganha um <code>.</code> na frente (ex.: <code>.Fulano</code>). Vote com o ponto, senão o prêmio não chega. Marque <b>“Sou Bedrock”</b> acima que o site coloca o ponto para você.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Como votar</h2>
+    <div class="grade">
+      <div class="card passo"><div class="n">1</div><b>Digite seu nick</b><p>Escreva o nick exatamente como no jogo e copie. Se for Bedrock, marque a opção para o ponto entrar na frente.</p></div>
+      <div class="card passo"><div class="n">2</div><b>Vote em cada site</b><p>Clique em “Começar a votar”, cole o nick no site, confirme e use a seta <span style="font-weight:700">➜</span> para ir ao próximo.</p></div>
+      <div class="card passo"><div class="n">3</div><b>Receba no jogo</b><p>O prêmio chega sozinho no servidor. Se estiver offline, ele espera você entrar.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recompensas</h2>
+    <div class="grade">
+      <div class="card premio"><h3>A cada voto</h3><div class="valor grad">$250</div><p>e 20% de chance de ganhar uma <b>Chave Comum</b>.</p></div>
+      <div class="card premio"><h3>A cada 10 votos seus</h3><div class="valor grad">1 Chave Comum</div><p>garantida, além dos prêmios de cada voto.</p></div>
+      <div class="card premio"><h3>Piñata da comunidade</h3><div class="valor grad">30 votos</div><p>do servidor fazem nascer uma piñata no mapa de eventos.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card pinata">
+      <div class="ic">🪅</div>
+      <div><b style="font-size:18px">A cada 30 votos, nasce uma piñata!</b>
+        <p style="color:var(--sub);margin:6px 0 0;line-height:1.5">Os votos de todos os jogadores enchem a barra da piñata, que aparece no placar da lateral da tela. Quando ela nascer, use <code>/warp eventos</code> e bata nela: todos que bateram ganham <b>$300 e 1 Chave Comum</b>, com 5% de chance de uma <b>Chave Rara</b>.</p>
+        <div class="barra"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="votacao">
+    <h2>Votação</h2>
+    <div class="votar">
+      <button class="seta" id="ant" aria-label="Site anterior">⟵</button>
+      <div class="card atual">
+        <div class="cont" id="cont">Site 1 de 1</div>
+        <h3 id="nome">—</h3>
+        <p class="dica">O site abre numa janela ao lado. Vote lá e volte aqui para ir ao próximo.</p>
+        <p class="nickmini">Seu nick: <b id="nickmini">—</b> <button class="btn" id="copiar2" style="padding:4px 10px;font-size:12px;margin-left:6px">Copiar</button></p>
+        <button class="btn cheio" id="abrir">Votar neste site</button>
+        <div><label class="feito"><input type="checkbox" id="feito"> Já votei neste site hoje</label></div>
+        <div class="pontos" id="pontos"></div>
+        <div class="tudo" id="tudo"></div>
+      </div>
+      <button class="seta" id="prox" aria-label="Próximo site">⟶</button>
+    </div>
+    <div class="lista" id="lista"></div>
+  </section>
+
+  <footer>WorldCraft Network • <a href="https://wiki.worldcraft.net.br/lobby-global/votos">Regras e detalhes dos votos na wiki</a></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Lista de sites de voto (edite aqui) =====
+const SITES = [
+  { nome: "Minerank", url: "https://www.minerank.com/worldcraft/vote" },
+  { nome: "Craftlist", url: "https://craftlist.org/worldcraft", nick: "nickname" },
+  { nome: "Minecraft Server List", url: "https://minecraft-server-list.com/server/526581/vote/" },
+  { nome: "Minecraft.Buzz", url: "https://minecraft.buzz/vote/worldcraft-27113" },
+  { nome: "MinecraftPocket-Servers", url: "https://minecraftpocket-servers.com/server/135063/vote/" },
+  { nome: "Minecraft-MP", url: "https://minecraft-mp.com/server/366603/vote/" },
+  { nome: "TopG", url: "https://topg.org/minecraft-servers/server-688208" },
+  { nome: "MinecraftServers.org", url: "https://minecraftservers.org/vote/695898" }
+];
+// link com o nick já preenchido, quando o site aceita
+function linkDe(x) {
+  const n = nickFinal();
+  if (!x.nick || !n) return x.url;
+  return x.url + (x.url.includes("?") ? "&" : "?") + x.nick + "=" + encodeURIComponent(n);
+}
+
+const $ = id => document.getElementById(id);
+const hoje = new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+const guarda = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let bedrock = guarda.get("wc_bedrock", false);
+let atual = guarda.get("wc_atual", 0);
+let feitos = guarda.get("wc_feitos", {});
+if (feitos.dia !== hoje) feitos = { dia: hoje, s: {} };
+if (atual >= SITES.length) atual = 0;
+let janela = null;
+
+function limpa(n) { return n.trim().replace(/\s+/g, ""); }
+function nickFinal() {
+  let n = limpa($("nick").value).replace(/^[*.]+/, "");
+  if (!n) return "";
+  return bedrock ? "." + n : n;
+}
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("show"), 1800); }
+async function copiar() {
+  const n = nickFinal();
+  if (!n) { $("aviso").textContent = "Digite seu nick primeiro."; $("nick").focus(); return false; }
+  try { await navigator.clipboard.writeText(n); }
+  catch (e) { const t = document.createElement("textarea"); t.value = n; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (x) {} t.remove(); }
+  toast("Nick copiado: " + n);
+  return true;
+}
+function atualizaNick() {
+  const bruto = limpa($("nick").value);
+  const n = nickFinal();
+  $("final").textContent = n || "—";
+  $("nickmini").textContent = n || "—";
+  $("chave").classList.toggle("on", bedrock);
+  $("chave").setAttribute("aria-checked", bedrock);
+  let av = "";
+  if (bruto && !/^[*.]?[A-Za-z0-9_]{1,16}$/.test(bruto)) av = "Use só letras, números e _ (até 16).";
+  else if (bedrock && bruto && !bruto.startsWith(".")) av = "Corrigido: o ponto de Bedrock foi colocado na frente.";
+  else if (!bedrock && bruto.startsWith(".")) av = "Seu nick tem ponto? Então marque “Sou Bedrock”.";
+  $("aviso").textContent = av;
+  guarda.set("wc_nick", bruto);
+  document.querySelectorAll("#lista a").forEach((a, i) => { if (SITES[i]) a.href = linkDe(SITES[i]); });
+  guarda.set("wc_bedrock", bedrock);
+}
+function render() {
+  const s = SITES[atual];
+  $("cont").textContent = "Site " + (atual + 1) + " de " + SITES.length;
+  $("nome").textContent = s.nome;
+  $("ant").disabled = atual === 0;
+  $("prox").disabled = atual === SITES.length - 1;
+  $("feito").checked = !!feitos.s[s.url];
+  $("abrir").textContent = feitos.s[s.url] ? "Abrir de novo" : "Votar neste site";
+  const p = $("pontos"); p.innerHTML = "";
+  SITES.forEach((x, i) => {
+    const b = document.createElement("button");
+    b.textContent = feitos.s[x.url] ? "✓" : (i + 1);
+    b.title = x.nome;
+    if (feitos.s[x.url]) b.classList.add("ok");
+    if (i === atual) b.classList.add("ativo");
+    b.onclick = () => ir(i, false);
+    p.appendChild(b);
+  });
+  const total = SITES.filter(x => feitos.s[x.url]).length;
+  $("tudo").textContent = total === SITES.length ? "Você votou em todos os sites hoje. Obrigado! 💚" : (total ? total + " de " + SITES.length + " votados hoje" : "");
+  const l = $("lista"); l.innerHTML = "";
+  SITES.forEach((x, i) => {
+    const a = document.createElement("a");
+    a.href = linkDe(x); a.target = "wcvoto"; a.rel = "noopener";
+    a.innerHTML = "<b></b><span></span>";
+    a.querySelector("b").textContent = (i + 1) + ". " + x.nome;
+    a.querySelector("span").textContent = feitos.s[x.url] ? "✓" : "";
+    a.onclick = () => { marca(i); setTimeout(() => ir(i, false), 50); };
+    l.appendChild(a);
+  });
+  guarda.set("wc_atual", atual);
+}
+function marca(i) { feitos.s[SITES[i].url] = true; guarda.set("wc_feitos", feitos); }
+function abrir(i) {
+  const url = linkDe(SITES[i]);
+  // reaproveita a mesma janela: as setas trocam o site dentro dela
+  janela = window.open(url, "wcvoto");
+  if (!janela) location.href = url;
+  marca(i);
+  render();
+}
+function ir(i, abre) {
+  atual = Math.max(0, Math.min(SITES.length - 1, i));
+  render();
+  if (abre) abrir(atual);
+}
+
+$("nick").value = guarda.get("wc_nick", "");
+$("nick").addEventListener("input", atualizaNick);
+$("chave").onclick = () => { bedrock = !bedrock; atualizaNick(); };
+$("chave").onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); bedrock = !bedrock; atualizaNick(); } };
+$("copiar").onclick = copiar;
+$("copiar2").onclick = copiar;
+$("comecar").onclick = async () => {
+  if (!(await copiar())) return;
+  document.getElementById("votacao").scrollIntoView({ behavior: "smooth" });
+  const prox = SITES.findIndex(x => !feitos.s[x.url]);
+  ir(prox === -1 ? 0 : prox, true);
+};
+$("abrir").onclick = async () => { if (nickFinal()) await copiar(); abrir(atual); };
+$("ant").onclick = () => ir(atual - 1, !!janela && !janela.closed);
+$("prox").onclick = () => ir(atual + 1, !!janela && !janela.closed);
+$("feito").onchange = e => { if (e.target.checked) feitos.s[SITES[atual].url] = true; else delete feitos.s[SITES[atual].url]; guarda.set("wc_feitos", feitos); render(); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight" && atual < SITES.length - 1) $("prox").click();
+  if (e.key === "ArrowLeft" && atual > 0) $("ant").click();
+});
+atualizaNick();
+render();
+</script>
+</body>
+</html>
