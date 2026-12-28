@@ -69,6 +69,9 @@
   .passo .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#06121f;background:var(--grad);margin-bottom:10px}
   .passo b{display:block;margin-bottom:4px}
   .passo p,.premio p{margin:0;color:var(--sub);line-height:1.5;font-size:15px}
+  .aviso-srv{margin-bottom:18px;color:var(--sub);line-height:1.55}
+  .aviso-srv b{color:var(--txt)}
+  h3.srv{font-size:16px;letter-spacing:1.4px;text-transform:uppercase;color:var(--azul);margin:18px 0 10px}
   .premio .valor{font-size:22px;font-weight:800;margin:6px 0}
 
   .pinata{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
@@ -210,10 +213,18 @@
 
   <section>
     <h2>Recompensas</h2>
+    <div class="card aviso-srv"><b>🎯 O prêmio vai para o servidor em que você estiver na hora do voto.</b> Quer receber no Rankup? Vote estando no Rankup. Se estiver no Lobby ou offline, o prêmio vai para o Survival (e chega quando você entrar).</div>
+    <h3 class="srv">Survival</h3>
     <div class="grade">
       <div class="card premio"><h3>A cada voto</h3><div class="valor grad">$800</div><p><b>+50 blocos de terreno</b>, 20% de chance de ganhar uma <b>Chave Comum</b> e 1% de chance de uma <b>Chave Rara</b>.</p></div>
       <div class="card premio"><h3>A cada 10 votos seus</h3><div class="valor grad">1 Chave Comum</div><p>garantida, além dos prêmios de cada voto.</p></div>
       <div class="card premio"><h3>Piñata da comunidade</h3><div class="valor grad">60 votos</div><p>do servidor fazem nascer uma piñata no mapa de eventos.</p></div>
+    </div>
+    <h3 class="srv">Rankup</h3>
+    <div class="grade">
+      <div class="card premio"><h3>A cada voto</h3><div class="valor grad">$5.000</div><p><b>+15 de XP do passe</b> e 25% de chance de ganhar uma <b>Chave Comum</b>.</p></div>
+      <div class="card premio"><h3>A cada 10 votos seus</h3><div class="valor grad">1 Chave Rara</div><p>garantida, além dos prêmios de cada voto.</p></div>
+      <div class="card premio"><h3>Piñata do Rankup</h3><div class="valor grad">60 votos</div><p>feitos no Rankup fazem nascer uma piñata por lá.</p></div>
     </div>
   </section>
 
